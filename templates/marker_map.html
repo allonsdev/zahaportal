@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Map Filtered by Commodity</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 80vh; width: 100%; }
+        .controls { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h2>Market Availability Map</h2>
+
+    <div class="controls">
+        <label>Commodity:</label>
+        <select id="commodity-select">
+            <option value="">-- Select --</option>
+            {% for commodity in commodities %}
+                <option value="{{ commodity.id }}">{{ commodity.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Start Date:</label>
+        <input type="date" id="start-date">
+        <label>End Date:</label>
+        <input type="date" id="end-date">
+        <button onclick="loadFilteredMarkets()">Search</button>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        const map = L.map('map').setView([0, 0], 5);
+        const markerGroup = L.layerGroup().addTo(map);
+
+        const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const customIcon = L.icon({
+            iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -30]
+        });
+
+        function loadFilteredMarkets() {
+            const commodityId = document.getElementById('commodity-select').value;
+            const startDate = document.getElementById('start-date').value;
+            const endDate = document.getElementById('end-date').value;
+
+            if (!commodityId || !startDate || !endDate) {
+                alert('Please select a commodity and date range.');
+                return;
+            }
+
+            fetch(`/market-filtered-data/?commodity_id=${commodityId}&start_date=${startDate}&end_date=${endDate}`)
+                .then(res => res.json())
+                .then(data => {
+                    markerGroup.clearLayers();
+                    const bounds = [];
+
+                    data.forEach(market => {
+                        const marker = L.marker([market.latitude, market.longitude], { icon: customIcon }).addTo(markerGroup);
+                        marker.bindTooltip(market.name, { permanent: true, direction: 'top', offset: [0, -20] });
+                        marker.bindPopup(`<strong>${market.name}</strong><br>Type: ${market.classification}`);
+                        bounds.push([market.latitude, market.longitude]);
+                    });
+
+                    if (bounds.length > 0) {
+                        map.fitBounds(bounds);
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

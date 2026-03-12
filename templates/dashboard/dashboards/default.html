@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard Test</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <div id="dashboard-output">Waiting for data...</div>
+
+  <script>
+    $(document).ready(function () {
+      console.log("✅ Script loaded, jQuery is working");
+
+      $.ajax({
+        url: '/api/dashboard/',  // Or use 'http://127.0.0.1:8000/api/dashboard/' explicitly
+        method: 'GET',
+        success: function (data) {
+          console.log("✅ Data received:", data);
+          $('#dashboard-output').text("Most Expensive: " + data.most_expensive.commodity + " - " + data.most_expensive.market + " ($" + data.most_expensive.price + ")");
+        },
+        error: function (xhr, status, error) {
+          console.error("❌ AJAX error:", status, error);
+          $('#dashboard-output').text("Failed to load data.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

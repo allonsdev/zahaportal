@@ -1,0 +1,113 @@
+{% load static %}
+<html>
+
+<head>
+    <style>
+        #map {
+            height: 600px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+
+</head>
+
+<body>
+    <h3>Commodity Availability Map</h3>
+
+    <form id="filterForm">
+        <select id="commoditySelect">
+            {% for c in commodities %}
+            <option value="{{ c.name }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="date" id="startDate">
+        <input type="date" id="endDate">
+        <button type="submit">Apply</button>
+    </form>
+    <button onclick="printer.printMap('CurrentSize', 'district-map')">Export Map</button>
+
+    <div id="map"></div>
+
+<script>
+    const map = L.map("map").setView([-19.0, 30.0], 6);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+    let districtLayer;
+    let statusData = {}; // holds availability status from API
+
+    function getColor(status) {
+        if (status === "available") return "#4caf50"; // green
+        if (status === "unavailable") return "#f44336"; // red
+        return "#d3d3d3"; // grey (no data)
+    }
+
+    async function updateMap() {
+        const commodity = document.getElementById("commoditySelect").value;
+        const start = document.getElementById("startDate").value;
+        const end = document.getElementById("endDate").value;
+
+        try {
+            // Fetch availability data
+            const statusRes = await fetch(`/api/district-availability/?commodity=${commodity}&start=${start}&end=${end}`);
+            statusData = await statusRes.json();
+
+            // Normalize keys in statusData to lowercase
+            const normalizedStatus = {};
+            for (const key in statusData) {
+                if (key) {
+                    normalizedStatus[key.toLowerCase().trim()] = statusData[key];
+                }
+            }
+            statusData = normalizedStatus;
+
+            // Load GeoJSON
+            const geoRes = await fetch("{% static 'map/gadm41_ZWE_2.json' %}");
+            const geo = await geoRes.json();
+
+            // Remove existing layer
+            if (districtLayer) map.removeLayer(districtLayer);
+
+            // Add new layer with styling based on availability
+            districtLayer = L.geoJSON(geo, {
+                style: f => {
+                    const rawName = f.properties?.NAME_2;
+                    const name = rawName ? rawName.toLowerCase().trim() : null;
+                    const status = name && statusData[name] ? statusData[name] : "no_data";
+
+                    return {
+                        color: "#333",
+                        weight: 1,
+                        fillColor: getColor(status),
+                        fillOpacity: 0.7,
+                    };
+                },
+
+                onEachFeature: (f, layer) => {
+                    const rawName = f.properties?.NAME_2;
+                    const name = rawName ? rawName.toLowerCase().trim() : null;
+                    const status = name && statusData[name] ? statusData[name] : "no data";
+                    const displayName = rawName || "Unknown District";
+
+                    layer.bindPopup(`${displayName}<br>Status: ${status}`);
+                },
+            }).addTo(map);
+        } catch (error) {
+            console.error("Error updating map:", error);
+        }
+    }
+
+    document.getElementById("filterForm").addEventListener("submit", e => {
+        e.preventDefault();
+        updateMap();
+    });
+
+    updateMap(); // Initial load
+</script>
+
+
+</body>
+
+</html>

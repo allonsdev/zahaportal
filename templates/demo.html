@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commodity Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- jQuery + DataTables -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .chart-section {
+      margin-bottom: 50px;
+    }
+
+    select, input[type="date"], button {
+      margin: 10px;
+      padding: 8px;
+    }
+
+    .dashboard-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .chart-card {
+      flex: 1 1 calc(50% - 30px);
+      min-width: 400px;
+      border: 1px solid #ddd;
+      padding: 15px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      background-color: #fafafa;
+    }
+
+    .chart-card canvas {
+      max-height: 300px;
+      width: 100%;
+    }
+
+    .export-btn {
+      margin-top: 10px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📊 Commodity Availability Dashboard</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label for="commoditySelect">Commodity:</label>
+    <select id="commoditySelect"></select>
+
+    <label for="marketSelect">Market:</label>
+    <select id="marketSelect"></select>
+
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate">
+
+    <label for="endDate">End Date:</label>
+    <input type="date" id="endDate">
+
+    <button id="applyFilters">Apply Filters</button>
+  </div>
+
+  <!-- Dashboard Charts -->
+  <div class="dashboard-row">
+    <div class="chart-card">
+      <h3>1. Markets Where Commodity is Available</h3>
+      <canvas id="marketsChart"></canvas>
+      <button class="export-btn" onclick="exportChart(marketsChart, 'Markets_Availability')">📥 Export Chart</button>
+      <table id="marketsTable" class="display" style="width:100%">
+        <thead><tr><th>Market</th><th>Dates Available</th></tr></thead>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <h3>2. Commodities Available in a Market</h3>
+      <canvas id="commoditiesChart"></canvas>
+      <button class="export-btn" onclick="exportChart(commoditiesChart, 'Commodities_in_Market')">📥 Export Chart</button>
+      <table id="commoditiesTable" class="display" style="width:100%">
+        <thead><tr><th>Commodity</th><th>Dates Available</th></tr></thead>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <h3>3. Availability Trend Over Time</h3>
+      <canvas id="trendChart"></canvas>
+      <button class="export-btn" onclick="exportChart(trendChart, 'Availability_Trend')">📥 Export Chart</button>
+      <table id="trendTable" class="display" style="width:100%">
+        <thead><tr><th>Date</th><th>Available</th></tr></thead>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <h3>4. Commodity Availability Classification</h3>
+      <canvas id="classificationChart"></canvas>
+      <button class="export-btn" onclick="exportChart(classificationChart, 'Classification')">📥 Export Chart</button>
+      <table id="classificationTable" class="display" style="width:100%">
+        <thead><tr><th>Classification</th><th>Market Count</th></tr></thead>
+      </table>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let commodityId, marketId;
+    let marketsChart, commoditiesChart, trendChart, classificationChart;
+
+    const today = new Date().toISOString().split('T')[0];
+    const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 3)).toISOString().split('T')[0];
+
+    document.getElementById("startDate").value = threeMonthsAgo;
+    document.getElementById("endDate").value = today;
+
+    function exportChart(chartInstance, fileName) {
+      const link = document.createElement('a');
+      link.download = `${fileName}.png`;
+      link.href = chartInstance.toBase64Image();
+      link.click();
+    }
+
+    function populateFilters() {
+      $.get("/api/chart-data/?chartType=filters", function (data) {
+        const commodities = data.commodities;
+        const markets = data.markets;
+
+        const $commoditySelect = $("#commoditySelect");
+        const $marketSelect = $("#marketSelect");
+
+        $commoditySelect.empty();
+        $marketSelect.empty();
+
+        commodities.forEach(c => {
+          $commoditySelect.append(new Option(c.name, c.id));
+        });
+
+        markets.forEach(m => {
+          $marketSelect.append(new Option(m.name, m.id));
+        });
+
+        commodityId = commodities[0].id;
+        marketId = markets[0].id;
+
+        $("#commoditySelect").val(commodityId);
+        $("#marketSelect").val(marketId);
+
+        loadAllChartsAndTables();
+      });
+    }
+
+    function loadAllChartsAndTables() {
+      const start = $("#startDate").val();
+      const end = $("#endDate").val();
+      commodityId = $("#commoditySelect").val();
+      marketId = $("#marketSelect").val();
+
+      // 1. Markets Where Commodity is Available
+      $.getJSON(`/api/chart-data/?chartType=markets_for_commodity&commodity_id=${commodityId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (marketsChart) marketsChart.destroy();
+        marketsChart = new Chart(document.getElementById("marketsChart"), {
+          type: "bar",
+          data: {
+            labels: data.map(d => d.market),
+            datasets: [{
+              label: "Available Days",
+              data: data.map(d => d.dates.length),
+              backgroundColor: "rgba(54, 162, 235, 0.6)"
+            }]
+          }
+        });
+        $('#marketsTable').DataTable({ data: data.map(d => [d.market, d.dates.join(", ")]), destroy: true });
+      });
+
+      // 2. Commodities in Market
+      $.getJSON(`/api/chart-data/?chartType=commodities_in_market&market_id=${marketId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (commoditiesChart) commoditiesChart.destroy();
+        commoditiesChart = new Chart(document.getElementById("commoditiesChart"), {
+          type: "bar",
+          data: {
+            labels: data.map(d => d.commodity),
+            datasets: [{
+              label: "Available Days",
+              data: data.map(d => d.dates.length),
+              backgroundColor: "rgba(255, 99, 132, 0.6)"
+            }]
+          }
+        });
+        $('#commoditiesTable').DataTable({ data: data.map(d => [d.commodity, d.dates.join(", ")]), destroy: true });
+      });
+
+      // 3. Availability Trend
+      $.getJSON(`/api/chart-data/?chartType=availability_trend&commodity_id=${commodityId}&market_id=${marketId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (trendChart) trendChart.destroy();
+        trendChart = new Chart(document.getElementById("trendChart"), {
+          type: "line",
+          data: {
+            labels: data.map(d => d.date),
+            datasets: [{
+              label: "Available (1 = Yes, 0 = No)",
+              data: data.map(d => d.available ? 1 : 0),
+              borderColor: "rgba(75, 192, 192, 1)",
+              fill: false
+            }]
+          }
+        });
+        $('#trendTable').DataTable({ data: data.map(d => [d.date, d.available ? "Yes" : "No"]), destroy: true });
+      });
+
+      // 4. Classification Chart
+      $.getJSON(`/api/chart-data/?chartType=availability_classification&commodity_id=${commodityId}&start_date=${start}&end_date=${end}`, function (data) {
+        const labels = Object.keys(data);
+        const values = Object.values(data);
+
+        if (classificationChart) classificationChart.destroy();
+        classificationChart = new Chart(document.getElementById("classificationChart"), {
+          type: "pie",
+          data: {
+            labels,
+            datasets: [{
+              label: "Market Classification",
+              data: values,
+              backgroundColor: [
+                "rgba(75, 192, 192, 0.6)",
+                "rgba(255, 159, 64, 0.6)",
+                "rgba(255, 205, 86, 0.6)",
+                "rgba(201, 203, 207, 0.6)"
+              ]
+            }]
+          }
+        });
+        $('#classificationTable').DataTable({ data: labels.map((label, i) => [label, values[i]]), destroy: true });
+      });
+    }
+
+    $("#applyFilters").on("click", function () {
+      loadAllChartsAndTables();
+    });
+
+    $(document).ready(function () {
+      populateFilters();
+
+      // Auto-refresh on dropdown/date change
+      $("#commoditySelect, #marketSelect, #startDate, #endDate").on("change", function () {
+        loadAllChartsAndTables();
+      });
+    });
+  </script>
+
+</body>
+</html>

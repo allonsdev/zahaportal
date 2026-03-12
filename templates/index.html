@@ -1,0 +1,1247 @@
+{% load static %}
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- required meta -->
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <base href="{% static '' %}">
+
+   <!-- #favicon -->
+   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+   <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+   <!-- #title -->
+   <title>Zimbabwe Alliance for Humanitarian Action</title>
+   <!-- #keywords -->
+   <meta name="keywords" content="charity, nonprofit, fundraising, donation, html, bootstrap, scss">
+   <!-- #description -->
+   <meta name="description" content="Nonprofit NGO Fundraising HTML5 Template">
+   <!-- google fonts -->
+   <link rel="preconnect" href="https://fonts.googleapis.com/">
+   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;family=Nunito:ital,wght@0,200..1000;1,200..1000&amp;family=Outfit:wght@100..900&amp;display=swap"
+      rel="stylesheet"> <!-- main css -->
+   <link rel="stylesheet" href="assets/css/main.css">
+   <!-- responsive css -->
+   <link rel="stylesheet" href="assets/css/responsive.css">
+   <!-- color themes -->
+   <link rel="stylesheet" href="assets/css/default-theme.css" id="switch-color">
+   <!-- want sticky header -->
+   <link rel="stylesheet" href="assets/css/sticky-header.css">
+   <!-- box layout css -->
+   <link rel="stylesheet" href="assets/css/box-layout.css">
+   <!-- dark mode css -->
+   <link rel="stylesheet" href="assets/css/dark-mode.css">
+   <!-- rtl css -->
+   <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+
+<body>
+   <!--[if lt IE 9]>
+      <p class="browserupgrade">
+         You are using an <strong>outdated</strong> browser. Please
+         <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+         your experience and security.
+      </p>
+      <![endif]-->
+   <div class="page-wrapper">
+      <!-- ==== preloader start ==== -->
+      <div class="preloader">
+         <i class="icon-donation"></i>
+         <p>ZAHA</p>
+      </div>
+      <!-- ==== / preloader end ==== -->
+      <!-- ==== topbar start ==== -->
+      <div class="topbar topbar--secondary d-none d-lg-block">
+         <div class="container">
+            <div class="row">
+               <div class="col-12">
+                  <div class="topbar__inner">
+                     <div class="row align-items-center">
+                        <div class="col-12 col-lg-6 col-xxl-4">
+                           <div class="topbar__list-wrapper">
+                              <ul class="topbar__list">
+                                 <li><a href="mailto:gideon.mukwishu@plan-international.org"><i
+                                          class="fa-regular fa-envelope"></i>gideon.mukwishu@plan-international.org</a>
+                                 </li>
+                                 <li><a href="tel:263773236505"><i class="fa-solid fa-phone"></i>+263773236505</a>
+                                 </li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="col-12 col-xxl-4 d-none d-xxl-block">
+                           <div class="topbar__extra text-center">
+                              <p>
+                              </p>
+                           </div>
+                        </div>
+                        <div class="col-12 col-lg-6 col-xxl-4">
+                           <div class="topbar__items justify-content-end">
+                              <div class="select-currency">
+                              
+                              <div class="select-country">
+                              
+                              </div>
+                              <div class="social">
+                                 <a href="https://www.facebook.com/share/19HQ6XMBVZ/" target="_blank" aria-label="share us on facebook"
+                                    title="facebook">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                 </a>
+                               
+                                 <a href="https://x.com/zaha_zw" target="_blank" aria-label="share us on twitter"
+                                    title="twitter">
+                                    <i class="fa-brands fa-twitter"></i>
+                                 </a>
+                                 <a href="https://www.linkedin.com/company/zimbabwe-alliance-for-humanitarian-action-zaha/" target="_blank" aria-label="share us on linkedin"
+                                    title="linkedin">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- ==== / topbar end ==== -->
+      <!-- ==== header start ==== -->
+      <header class="header header-secondary">
+         <div class="container">
+            <div class="row">
+               <div class="col-12">
+                  <div class="main-header__menu-box">
+                     <nav class="navbar p-0">
+                        <div class="navbar-logo">
+                           <a href="/">
+                              <img src="assets/images/logo.png" alt="Image">
+                           </a>
+                        </div>
+                        <div class="navbar__menu-wrapper">
+                           <div class="navbar__menu d-none d-xl-block">
+                              <ul class="navbar__list">
+                                 <li class="navbar__item navbar__item nav-fade">
+                                    <a href="/" 
+                                      >Home</a>
+                                   
+                                 </li>
+                                 <li class="navbar__item nav-fade">
+                                    <a href="/resourcehub">Resource Hub</a>
+                                 </li>
+                                   <li class="navbar__item nav-fade">
+                                    <a href="/events">Events</a>
+                                 </li>
+                                       <li class="navbar__item nav-fade">
+                                    <a href="/contact">Contact</a>
+                                 </li>
+                                  </li>
+                                       <li class="navbar__item nav-fade">
+                                    <a href="/gallery">Gallery</a>
+                                 </li>
+
+                                   </li>
+                                       <li class="navbar__item nav-fade">
+                                    <a href="/donate">Donate</a>
+                                 </li>
+                                 </li>
+                                       <li class="navbar__item nav-fade">
+                                    <a href="/members">Members</a>
+                                 </li>
+
+                                 </li>
+                                       <li class="navbar__item nav-fade">
+                                    <a href="/activity">Activity</a>
+                                 </li>
+                                <li class="navbar__item nav-fade">
+                                    <a href="/dashboard">Dashboard</a>
+                                 </li>
+                                   <li class="navbar__item nav-fade">
+                                    <a href="/admin">Admin</a>
+                                 </li>
+                              
+                              
+                              </ul>
+                           </div>
+                           <div class="contact-btn">
+                              <div class="contact-icon">
+                                 
+                              </div>
+                              <div class="contact-content">
+                                
+                              </div>
+                           </div>
+                        </div>
+                        <div class="navbar__options">
+                           <div class="navbar__mobile-options ">
+                              <div class="search-box">
+                                 <button class="open-search" aria-label="search products" title="open search box">
+                        
+                                 </button>
+                              </div>
+                         
+                           </div>
+                           <button class="open-offcanvas-nav d-flex d-xl-none" aria-label="toggle mobile menu"
+                              title="open offcanvas menu">
+                              <span class="icon-bar top-bar"></span>
+                              <span class="icon-bar middle-bar"></span>
+                              <span class="icon-bar bottom-bar"></span>
+                           </button>
+                        </div>
+                     </nav>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </header>
+      <!-- ==== / header end ==== -->
+      <!-- ==== mobile menu start ==== -->
+      <div class="mobile-menu mobile-menu--primary d-block d-xxl-none">
+         <nav class="mobile-menu__wrapper">
+            <div class="mobile-menu__header nav-fade">
+               <div class="logo">
+                  <a href="/" aria-label="home page" title="logo">
+                     <img src="assets/images/logo.png" alt="Image">
+                  </a>
+               </div>
+               <button aria-label="close mobile menu" class="close-mobile-menu">
+                  <i class="fa-solid fa-xmark"></i>
+               </button>
+            </div>
+            <div class="mobile-menu__list"></div>
+            <div class="mobile-menu__cta nav-fade d-block d-md-none">
+            </div>
+            <div class="mobile-menu__social social nav-fade">
+                    <a href="https://www.facebook.com/share/19HQ6XMBVZ/" target="_blank" aria-label="share us on facebook"
+                                    title="facebook">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                 </a>
+                               
+                                 <a href="https://x.com/zaha_zw" target="_blank" aria-label="share us on twitter"
+                                    title="twitter">
+                                    <i class="fa-brands fa-twitter"></i>
+                                 </a>
+                                 <a href="https://www.linkedin.com/company/zimbabwe-alliance-for-humanitarian-action-zaha/" target="_blank" aria-label="share us on linkedin"
+                                    title="linkedin">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                 </a>
+            </div>
+         </nav>
+      </div>
+      <div class="mobile-menu__backdrop"></div>
+      <!-- ==== / mobile menu end ==== -->
+      <!-- ==== search popup start ==== -->
+      <div class="search-popup">
+         <button class="close-search" aria-label="close search box" title="close search box">
+            <i class="fa-solid fa-xmark"></i>
+         </button>
+         <form action="#" method="post">
+            <div class="search-popup__group">
+               <input type="text" name="search-field" id="searchField" placeholder="Search...." required>
+               <button type="submit" aria-label="search products" title="search products">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+               </button>
+            </div>
+         </form>
+      </div>
+      </div>
+      <!-- ==== / search popup end ==== -->
+      <!-- ==== banner section start ==== -->
+      <section class="banner-two">
+         <div class="banner-two__slider swiper">
+            <div class="swiper-wrapper">
+               <div class="swiper-slide">
+                  <div class="banner-two__slider-single">
+                     <div class="banner-two__slider-bg" data-background="assets/images/banner/z1.jpg">
+                     </div>
+                     <div class="container">
+                        <div class="row">
+                           <div class="col-12 col-md-9 col-lg-7 col-xxl-6">
+                              <div class="banner-two__slider-content">
+                                 <span class="sub-title"><i class="icon-donation"></i></span>
+                                 <h1>The Zimbabwe Alliance for Humanitarian Action (ZAHA)
+                                 </h1>
+                                 <div class="banner__content-cta cta">
+                                    <a href="/events" aria-label="about us" title="about us"
+                                       class="btn--primary"> View Events <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="/resourcehub" aria-label="contact us" title="contact us"
+                                       class="btn--primary">Resource Hub<i class="fa-solid fa-arrow-right"></i></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="swiper-slide">
+                  <div class="banner-two__slider-single">
+                     <div class="banner-two__slider-bg" data-background="assets/images/banner/z2.jpg">
+                     </div>
+                     <div class="container">
+                        <div class="row">
+                           <div class="col-12 col-md-9  col-lg-7 col-xxl-6">
+                              <div class="banner-two__slider-content">
+                                 <span class="sub-title"></span>
+                                 <h1>A dynamic coalition of nine international NGOs
+                                 </h1>
+                              <div class="banner__content-cta cta">
+                                    <a href="/events" aria-label="about us" title="about us"
+                                       class="btn--primary"> View Events <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="/resourcehub" aria-label="contact us" title="contact us"
+                                       class="btn--primary">Resource Hub<i class="fa-solid fa-arrow-right"></i></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="swiper-slide">
+                  <div class="banner-two__slider-single">
+                     <div class="banner-two__slider-bg" data-background="assets/images/banner/z2.jpg">
+                     </div>
+                     <div class="container">
+                        <div class="row">
+                           <div class="col-12 col-md-9 col-lg-7 col-xxl-6">
+                              <div class="banner-two__slider-content">
+                                 <span class="sub-title"></span>
+                                 <h1>United to improve the impact and efficiency of humanitarian efforts in Zimbabwe
+                                 </h1>
+                                <div class="banner__content-cta cta">
+                                    <a href="/events" aria-label="about us" title="about us"
+                                       class="btn--primary"> View Events <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="/resourcehub" aria-label="contact us" title="contact us"
+                                       class="btn--primary">Resource Hub<i class="fa-solid fa-arrow-right"></i></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+             
+            </div>
+         </div>
+         <div class="slider-navigation d-none d-md-flex">
+            <button type="button" aria-label="prev slide" title="prev slide" class="prev-banner slider-btn">
+               <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button type="button" aria-label="next slide" title="next slide"
+               class="next-banner slider-btn slider-btn-next">
+               <i class="fa-solid fa-arrow-right"></i>
+            </button>
+         </div>
+         <div class="shape">
+            <img src="assets/images/shape.png" alt="Image">
+         </div>
+         <div class="shape-left" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+            <img src="assets/images/banner/banner-two-shape.png" alt="Image">
+         </div>
+         <div class="sprade-shape">
+            <img src="assets/images/sprade-base.png" alt="Image" class="base-img" data-aos="zoom-in"
+               data-aos-duration="1000">
+         </div>
+         <div class="unity">
+            <img src="assets/images/unity.png" alt="Image">
+         </div>
+      </section>
+      <!-- ==== / banner section end ==== -->
+      <!-- ==== partner section start ==== -->
+         <div class="partner">
+         <div class="container">
+            <div class="row">
+               <div class="col-12">
+                 
+         
+                              <img src="assets/images/sponsor/banner.png" alt="Image">
+                       
+                
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- ==== / partner section end ==== -->
+      <!-- ==== difference section start ==== -->
+      <section class="difference">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-12 col-lg-10 col-xl-8">
+                  <div class="section__header text-center" data-aos="fade-up" data-aos-duration="1000">
+                     <span class="sub-title"><i class="icon-donation"></i></span>
+                     <h2 class="title-animation">ZAHA Purpose</h2>
+                     <p>
+                      The Zimbabwe Alliance for Humanitarian Action (ZAHA) exists to enhance the efficiency, effectiveness, and impact of humanitarian response in Zimbabwe through collective action. Formed in 2023 by nine international NGOs, ZAHA leverages shared expertise, resources, and advocacy to strengthen humanitarian efforts in a resource-limited context. Operating across all provinces with over a thousand staff and more than one hundred local partners, ZAHA is committed to principled, coordinated, and inclusive humanitarian action—ensuring that aid reaches those in need with greater accountability, relevance, and lasting impact
+                     </p>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="difference__inner">
+            <div class="container">
+               <div class="row">
+                  <div class="col-12">
+                     <div class="difference__slider swiper">
+                        <div class="swiper-wrapper">
+                           <div class="swiper-slide">
+                              <div class="difference__single-wrapper">
+                                 <div class="difference__single difference__single-first"
+                                    data-background="assets/images/difference/bg-one.png">
+                                    <div class="difference__single-thumb">
+                                       <i class="icon-education"></i>
+                                    </div>
+                                    <div class="difference__single-content">
+                                       <h5><a href="/">Advocacy</a></h5>
+                                       <p>ZAHA actively engages in advocacy to amplify the voices of vulnerable communities and influence policies that promote equitable humanitarian response.
+                                           Through strategic partnerships and evidence-based messaging, we work to ensure that humanitarian issues remain a priority on national and international agendas
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="difference__single-wrapper">
+                                 <div class="difference__single difference__single-second"
+                                    data-background="assets/images/difference/bg-two.png">
+                                    <div class="difference__single-thumb">
+                                       <i class="icon-education"></i>
+                                    </div>
+                                    <div class="difference__single-content">
+                                       <h5><a href="/">Research</a></h5>
+                                       <p>Research underpins ZAHA’s approach to evidence-based humanitarian action. We conduct and support studies that uncover needs, measure impact, and identify emerging trends, providing valuable insights that shape effective and adaptive interventions.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="difference__single-wrapper">
+                                 <div class="difference__single difference__single-third "
+                                    data-background="assets/images/difference/bg-three.png">
+                                    <div class="difference__single-thumb">
+                                       <i class="icon-education"></i>
+                                    </div>
+                                    <div class="difference__single-content">
+                                       <h5><a href="/">Coordination</a></h5>
+                                       <p>Effective coordination is at the heart of ZAHA’s mission. We bring together member organizations to align strategies, reduce duplication, and maximize the reach and impact of humanitarian interventions. By fostering collaboration, we ensure a more unified and efficient response to emergencies.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="difference__single-wrapper">
+                                 <div class="difference__single difference__single-first"
+                                    data-background="assets/images/difference/bg-one.png">
+                                    <div class="difference__single-thumb">
+                                       <i class="icon-education"></i>
+                                    </div>
+                                    <div class="difference__single-content">
+                                       <h5><a href="/">Localisation</a></h5>
+                                       <p>ZAHA is committed to promoting localisation by empowering local actors and organizations to lead humanitarian action. We support capacity building and resource sharing to strengthen grassroots initiatives, ensuring that solutions are culturally relevant and sustainable.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="difference__single-wrapper">
+                                 <div class="difference__single difference__single-second"
+                                    data-background="assets/images/difference/bg-two.png">
+                                    <div class="difference__single-thumb">
+                                       <i class="icon-education"></i>
+                                    </div>
+                                    <div class="difference__single-content">
+                                       <h5><a href="/">Information Sharing</a></h5>
+                                       <p>Timely and transparent information sharing is key to informed decision-making. ZAHA facilitates the exchange of data, best practices, and situational updates among members and stakeholders to enhance preparedness, response, and recovery efforts.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="slider-navigation">
+               <button type="button" aria-label="prev slide" title="prev slide" class="prev-difference slider-btn">
+                  <i class="fa-solid fa-arrow-left"></i>
+               </button>
+               <button type="button" aria-label="next slide" title="next slide"
+                  class="next-difference slider-btn slider-btn-next">
+                  <i class="fa-solid fa-arrow-right"></i>
+               </button>
+            </div>
+         </div>
+         <div class="shape-hand" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+            <img src="assets/images/difference/shape-hand.png" alt="Image">
+         </div>
+      </section>
+      <!-- ==== / difference section end ==== -->
+      <!-- ==== help section start ==== -->
+   
+      <!-- ==== / help section end ==== -->
+  
+      <!-- ==== / cause slider section end ==== -->
+      <!-- ==== cta section start ==== -->
+     
+      <!-- ==== / cta section end ==== -->
+      <!-- ==== team section start ==== -->
+      <!-- <section class="team">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-12 col-lg-10 col-xl-6">
+                  <div class="section__header text-center" data-aos="fade-up" data-aos-duration="1000">
+                     <span class="sub-title"><i class="icon-donation"></i>Start donating poor
+                        people</span>
+                     <h2 class="title-animation">Meet Our Volunteer
+                        <span>Team</span> members
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <div class="row gutter-40">
+               <div class="col-12 col-sm-6 col-xl-3">
+                  <div class="team__single-wrapper" data-aos="fade-up" data-aos-duration="1000">
+                     <div class="team__single van-tilt">
+                        <div class="team__single-thumb">
+                           <a href="team-details.html">
+                              <img src="assets/images/team/one.png" alt="Image">
+                           </a>
+                           <div class="team__icons">
+                              <div class="team__single-content__icon">
+                                 <i class="fa-solid fa-plus"></i>
+                              </div>
+                              <div class="team__single__thumb-social">
+                                 <ul>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-facebook-f"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-twitter"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-instagram"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-behance"></i>
+                                       </a>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="team__single-content">
+                           <h6><a href="team-details.html">Michel Fokluz</a></h6>
+                           <p>Volunteer</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-sm-6 col-xl-3">
+                  <div class="team__single-wrapper" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                     <div class="team__single van-tilt">
+                        <div class="team__single-thumb">
+                           <a href="team-details.html">
+                              <img src="assets/images/team/two.png" alt="Image">
+                           </a>
+                           <div class="team__icons">
+                              <div class="team__single-content__icon">
+                                 <i class="fa-solid fa-plus"></i>
+                              </div>
+                              <div class="team__single__thumb-social">
+                                 <ul>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-facebook-f"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-twitter"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-instagram"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-behance"></i>
+                                       </a>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="team__single-content">
+                           <h6><a href="team-details.html">Arian Drobloas</a></h6>
+                           <p>Volunteer</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-sm-6 col-xl-3">
+                  <div class="team__single-wrapper" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                     <div class="team__single van-tilt">
+                        <div class="team__single-thumb">
+                           <a href="team-details.html">
+                              <img src="assets/images/team/three.png" alt="Image">
+                           </a>
+                           <div class="team__icons">
+                              <div class="team__single-content__icon">
+                                 <i class="fa-solid fa-plus"></i>
+                              </div>
+                              <div class="team__single__thumb-social">
+                                 <ul>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-facebook-f"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-twitter"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-instagram"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-behance"></i>
+                                       </a>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="team__single-content">
+                           <h6><a href="team-details.html">Jara Klintof</a></h6>
+                           <p>Volunteer</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-sm-6 col-xl-3">
+                  <div class="team__single-wrapper" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="900">
+                     <div class="team__single van-tilt">
+                        <div class="team__single-thumb">
+                           <a href="team-details.html">
+                              <img src="assets/images/team/four.png" alt="Image">
+                           </a>
+                           <div class="team__icons">
+                              <div class="team__single-content__icon">
+                                 <i class="fa-solid fa-plus"></i>
+                              </div>
+                              <div class="team__single__thumb-social">
+                                 <ul>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-facebook-f"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-twitter"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-instagram"></i>
+                                       </a>
+                                    </li>
+                                    <li>
+                                       <a href="index-2.html">
+                                          <i class="fa-brands fa-behance"></i>
+                                       </a>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="team__single-content">
+                           <h6><a href="team-details.html">Aiden Markram</a></h6>
+                           <p>Volunteer</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-12">
+                  <div class="section__cta cta text-center">
+                     <a href="our-team.html" aria-label="our team" title="our team" class="btn--primary">View All
+                        <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="spade">
+            <img src="assets/images/sprade-green.png" alt="Image">
+         </div>
+      </section> -->
+      <!-- ==== / team section end ==== -->
+   
+      <!-- ==== / community section end ==== -->
+      <!-- ==== testimonial section start ==== -->
+      <section class="testimonial" data-background="assets/images/bg-one.png">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-12 col-md-8 col-xl-7">
+                  <div class="section__header text-center" data-aos="fade-up" data-aos-duration="1000">
+                     <span class="sub-title"></span>
+                     <h2 class="title-animation">Founding <span>Members</span>
+                     </h2>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="testimonial__inner">
+            <div class="container">
+               <div class="row">
+                  <div class="col-12">
+                     <div class="testimonial__slider swiper">
+                        <div class="swiper-wrapper">
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                                
+                                 <div class="content">
+                                    <h5>Plan international</h5>
+                                    
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/team/plan.jpeg" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>	
+Peter van Dommelen</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                              
+                                 <div class="content">
+                                   <h5>Catholic Agency for Overseas Development – CAFOD</h5>
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/team/cafod.jpg" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Eleonora Aralla</h6>
+                                       <p>Country</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                                 
+                                 <div class="content">
+                                   <h5>Action Contre la Faim (Action Against Hunger) - ACF</h5>
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/author.png" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Karl Riber</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                                
+                                 <div class="content">
+                                   <h5>International Medical Corps – IMC</h5>
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/author.png" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Hamit Nassour</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                                
+                                 <div class="content">
+                                   <h5>GOAL</h5>
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/author.png" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Gashaw Mekonnen</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                               
+                                 <div class="content">
+                                   <h5>World Vision Zimbabwe</h5>
+                                   
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/team/wv.jpg" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Assan Golowa</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+
+                              <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                               
+                                 <div class="content">
+                                   <h5>	
+Médecins Sans Frontières - MSF</h5>
+                                    
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/author.png" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Zahra Zeggani-Bec</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+
+
+                              <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+                  
+                                 <div class="content">
+                                    <blockquote><h5>Welthungerhilfe - WHH</h5>
+                                    </blockquote>
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/team/wfc.JPG" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Matthias Spaeth</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+
+
+                             <div class="swiper-slide">
+                              <div class="testimonial__slider-single">
+            
+                                 <div class="content">
+                                    <blockquote><h5> 
+	
+Trócaire
+                                    </h5>
+                                    </blockquote>
+                                 </div>
+                                 <div class="author-info">
+                                    <div class="author-thumb">
+                                       <img src="assets/images/author.png" alt="Image">
+                                    </div>
+                                    <div class="author-content">
+                                       <h6>Peter Mcgeachie</h6>
+                                       <p>Country Director</p>
+                                    </div>
+                                 </div>
+                                 <div class="quote">
+                                    <img src="assets/images/quote.png" alt="Image">
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="slider-navigation">
+               <button type="button" aria-label="prev slide" title="prev slide" class="prev-testimonial slider-btn">
+                  <i class="fa-solid fa-arrow-left"></i>
+               </button>
+               <button type="button" aria-label="next slide" title="next slide"
+                  class="next-testimonial slider-btn slider-btn-next">
+                  <i class="fa-solid fa-arrow-right"></i>
+               </button>
+            </div>
+         </div>
+         <div class="shape" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
+            <img src="assets/images/community/shape.png" alt="Image" class="base-img">
+         </div>
+      </section>
+      <!-- ==== / testimonial section end ==== -->
+     
+
+      <!-- ==== blog section start ==== -->
+      <section class="blog">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-12 col-md-8 col-xl-7">
+                  <div class="section__header text-center" data-aos="fade-up" data-aos-duration="1000">
+                     <span class="sub-title">
+                     <h2 class="title-animation">Our Latest <span>News</span> &
+                        Articles you like
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <div class="row gutter-40">
+              {% for post in latest_blogs %}
+<div class="col-12 col-lg-6 col-xl-4">
+  <div class="blog__single-wrapper" data-aos="fade-up" data-aos-duration="1000">
+    <div class="blog__single van-tilt">
+      <div class="blog__single-thumb">
+        <a href="{% url 'blog_detail' post.slug %}">
+          {% if post.cover_image %}
+            <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+          {% else %}
+            <img src="{% static 'assets/images/blog/placeholder.png' %}" alt="No image">
+          {% endif %}
+        </a>
+        <div class="tag">
+          <a href="#"><i class="fa-solid fa-tags"></i>Blog</a>
+        </div>
+      </div>
+      <div class="blog__single-inner">
+        <div class="blog__single-meta">
+          <p><i class="icon-user"></i>{{ post.author }}</p>
+          <p><i class="icon-calendar"></i>{{ post.published_date|date:"M d, Y" }}</p>
+        </div>
+        <div class="blog__single-content">
+          <h5><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h5>
+        </div>
+        <div class="blog__single-cta">
+          <a href="{% url 'blog_detail' post.slug %}" aria-label="blog details" title="blog details">
+            Read More <i class="fa-solid fa-circle-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <img src="{% static 'assets/images/blog/spade.png' %}" alt="Image" class="spade-two">
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+             
+            </div>
+            <div class="row">
+               <div class="col-12">
+                  <div class="section__cta cta text-center">
+                     <a href="/blog" aria-label="our blog" title="our blog" class="btn--primary">View
+                        All <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="blog-bg">
+            <img src="assets/images/blog/blog-bg.png" alt="Image">
+         </div>
+         <div class="spade">
+            <img src="assets/images/blog/spade-base.png" alt="Image" class="base-img">
+         </div>
+      </section>
+      <!-- ==== / blog section end ==== -->
+      <!-- ==== footer start ==== -->
+      <footer class="footer-two">
+         <div class="container">
+            <div class="row align-items-center gutter-30">
+               <div class="col-12 col-lg-7 col-xxl-6">
+                  <div class="footer-two__newsletter-content">
+                     <h3 class="title-animation">
+                        Subscribe to Our Newsletter
+                     </h3>
+                     <p>Regular inspections and feedback mechanisms</p>
+                  </div>
+               </div>
+               <div class="col-12 col-lg-5 col-xxl-5 offset-xxl-1">
+                  <div class="footer-two__newsletter-form">
+                     <form action="#" method="post">
+                        <input type="email" required name="subscribe-email" id="subscribeEmail"
+                           placeholder="Enter Email">
+                        <button type="submit" aria-label="subscribe to our newsletter"
+                           title="subscribe to our newsletter" class="btn--primary"> <i
+                              class="fa-solid fa-paper-plane"></i>
+                        </button>
+                     </form>
+                  </div>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-12">
+                  <hr class="divider">
+               </div>
+            </div>
+            <div class="row gutter-60">
+               <div class="col-12 col-md-6 col-xl-3">
+                  <div class="footer-two__widget" data-aos="fade-up" data-aos-duration="1000">
+                     <div class="footer-two__widget-logo">
+                        <a href="/">
+                           <img src="assets/images/logo.png" alt="Image">
+                        </a>
+                     </div>
+                     <div class="footer-two__widget-content">
+                        
+                        <div class="social">
+                            <a href="https://www.facebook.com/share/19HQ6XMBVZ/" target="_blank" aria-label="share us on facebook"
+                                    title="facebook">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                 </a>
+                               
+                                 <a href="https://x.com/zaha_zw" target="_blank" aria-label="share us on twitter"
+                                    title="twitter">
+                                    <i class="fa-brands fa-twitter"></i>
+                                 </a>
+                                 <a href="https://www.linkedin.com/company/zimbabwe-alliance-for-humanitarian-action-zaha/" target="_blank" aria-label="share us on linkedin"
+                                    title="linkedin">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                 </a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-12 col-md-6 col-xl-3 offset-xl-1">
+                  <div class="footer-two__widget" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                     <div class="footer-two__widget-intro">
+                        <h5>Quick Links</h5>
+                        <div class="line">
+                           <span class="large-line"></span>
+                           <span class="small-line"></span>
+                           <span class="small-line"></span>
+                        </div>
+                     </div>
+                    <div class="footer-two__widget-content">
+  <ul style="list-style: none; padding: 0;">
+    <li><a href="/events" style="color: white; font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Events</a></li>
+    <li><a href="/publications" style="color: white; font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Publications</a></li>
+    <li><a href="/files" style="color: white; font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Files</a></li>
+    <li><a href="/calendar" style="color: white; font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Calendar</a></li>
+    <li><a href="/links" style="color: white; font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Useful Links</a></li>
+  </ul>
+</div>
+
+                  </div>
+               </div>
+             
+               <div class="col-12 col-md-6 col-xl-3">
+                  <div class="footer-two__widget footer-two__widget--alternate" data-aos="fade-up"
+                     data-aos-duration="1000" data-aos-delay="600">
+                     <div class="footer-two__widget-intro">
+                        <h5>Get In Touch</h5>
+                        <div class="line">
+                           <span class="large-line"></span>
+                           <span class="small-line"></span>
+                           <span class="small-line"></span>
+                        </div>
+                     </div>
+                   <div class="footer-two__widget-content footer-two__widget-content--contact">
+  <ul style="list-style: none; padding: 0;">
+    <li>
+      <a href="https://maps.app.goo.gl/Gr9pTNqz5FRNrjQw8" target="_blank" style="color: white; font-weight: bold;">
+        <i class="fa-solid fa-location-dot"></i> 15 Lezard Avenue,<br>Milton Park,<br>Harare
+      </a>
+    </li>
+    <li>
+      <a href="tel:+263773236505" style="color: white; font-weight: bold;">
+        <i class="fa-solid fa-phone"></i> +26377 323 6505
+      </a>
+    </li>
+    <li>
+      <a href="mailto:gideon.mukwishu@plan-international.org" style="color: white; font-weight: bold;">
+        <i class="fa-regular fa-envelope"></i> gideon.mukwishu@plan-international.org
+      </a>
+    </li>
+  </ul>
+</div>
+
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="footer-two__copyright">
+            <div class="container">
+               <div class="row align-items-center gutter-12">
+                  <div class="col-12 col-lg-12">
+                     <div class="footer-two__copyright-inner text-center text-lg-start">
+                        <p>Copyright &copy; <span id="copyrightYear"></span> <a href="/">Zimbabwe Alliance for Humanitarian Action</a>.
+                           All rights
+                           reserved.
+                        </p>
+                     </div>
+                  </div>
+                 
+               </div>
+            </div>
+         </div>
+         <div class="sprade" data-aos="zoom-in" data-aos-duration="1000">
+            <img src="assets/images/sprade.png" alt="Image" class="base-img">
+         </div>
+         <div class="sprade-light" data-aos="zoom-in" data-aos-duration="1000">
+            <img src="assets/images/sprade-light.png" alt="Image">
+         </div>
+      </footer>
+      <!-- ==== / footer end ==== -->
+      <!-- ==== custom cursor start ==== -->
+      <div class="mouseCursor cursor-outer"></div>
+      <div class="mouseCursor cursor-inner"></div>
+      <!-- ==== / custom cursor end ==== -->
+      <!-- ==== scroll to top start ==== -->
+      <button class="progress-wrap" aria-label="scroll indicator" title="back to top">
+         <span></span>
+         <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+         </svg>
+      </button>
+      <!-- ==== / scroll to top end ==== -->
+      <!-- ==== color switcher start ==== -->
+      <div class="color-palate">
+         <button class="color-trigger">
+            <i class="fa-solid fa-gear"></i>
+         </button>
+         <button class="close-color-trigger">
+            <i class="fa-solid fa-xmark"></i>
+         </button>
+         <div class="color-palate-inner">
+            <div class="various-color clearfix">
+               <h6>Multiple Colors</h6>
+               <br>
+               <div class="colors-list">
+                  <span class="palate default-color active" data-theme-file="assets/css/default-theme.css"></span>
+                  <span class="palate blue-color" data-theme-file="assets/css/blue-theme.css"></span>
+                  <span class="palate brown-color" data-theme-file="assets/css/brown-theme.css"></span>
+                  <span class="palate green-color" data-theme-file="assets/css/green-theme.css"></span>
+                  <span class="palate orange-color" data-theme-file="assets/css/orange-theme.css"></span>
+                  <span class="palate purple-color" data-theme-file="assets/css/purple-theme.css"></span>
+                  <span class="palate teal-color" data-theme-file="assets/css/teal-theme.css"></span>
+                  <span class="palate yellow-color" data-theme-file="assets/css/yellow-theme.css"></span>
+               </div>
+            </div>
+            <h6>RTL Version</h6>
+            <ul class="rtl-version option-box">
+               <li class="rtl">RTL Version</li>
+               <li>LTR Version</li>
+            </ul>
+            <h6>Boxed Version</h6>
+            <ul class="box-version option-box">
+               <li class="box">Boxed</li>
+               <li>Full width</li>
+            </ul>
+            <h6>Sticky Header</h6>
+            <ul class="header-version option-box">
+               <li class="box">Yes</li>
+               <li>No</li>
+            </ul>
+            <h6>Dark Verion</h6>
+            <ul class="dark-version option-box">
+               <li class="box">Yes</li>
+               <li>No</li>
+            </ul>
+           
+         </div>
+      </div>
+      <!-- ==== / color switcher end ==== -->
+   </div>
+   <!-- ==== js dependencies start ==== -->
+   <!-- jquery -->
+   <script src="assets/js/jquery-3.7.1.min.js"></script>
+   <!-- bootstrap five js -->
+   <script src="assets/js/bootstrap.bundle.min.js"></script>
+   <!-- nice select js -->
+   <script src="assets/js/jquery.nice-select.min.js"></script>
+   <!-- magnific popup js -->
+   <script src="assets/js/jquery.magnific-popup.min.js"></script>
+   <!-- swiper slider js -->
+   <script src="assets/js/swiper-bundle.min.js"></script>
+   <!-- viewport js -->
+   <script src="assets/js/viewport.jquery.js"></script>
+   <!-- odometer js -->
+   <script src="assets/js/odometer.min.js"></script>
+   <!-- vanilla tilt js -->
+   <script src="assets/js/vanilla-tilt.min.js"></script>
+   <!-- aos js -->
+   <script src="assets/js/aos.js"></script>
+   <!-- splittext js -->
+   <script src="assets/js/SplitText.min.js"></script>
+   <!-- scrollto js -->
+   <script src="assets/js/ScrollToPlugin.min.js"></script>
+   <!-- scrolltrigger js -->
+   <script src="assets/js/ScrollTrigger.min.js"></script>
+   <!-- gsap js -->
+   <script src="assets/js/gsap.min.js"></script>
+   <!-- ==== / js dependencies end ==== -->
+   <!-- template settings js -->
+   <script src="assets/js/template-settings.js"></script>
+   <!-- main js -->
+   <script src="assets/js/custom.js"></script>
+</body>
+
+
+<!-- Mirrored from wowtheme7.com/tf/charifund/charifund/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 31 May 2025 13:28:03 GMT -->
+</html>

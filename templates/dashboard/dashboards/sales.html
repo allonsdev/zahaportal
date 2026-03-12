@@ -1,0 +1,1707 @@
+{% load static %} {% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- required meta -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="{% static '/dashboard/' %}" />
+
+    <link
+      rel="shortcut icon"
+      href="assets/images/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon" />
+    <!-- #title -->
+    <title>Zimbabwe Alliance for Humanitarian Action</title>
+
+    <!-- Extra details for Live View on GitHub Pages -->
+    <!-- Canonical SEO -->
+    <link
+      rel="canonical"
+      href="https://www.creative-tim.com/product/material-dashboard-pro"
+    />
+    <!--  Social tags      -->
+    <meta
+      name="keywords"
+      content="creative tim, html dashboard, html css dashboard, web dashboard, bootstrap 5 dashboard, bootstrap 5, css3 dashboard, bootstrap 5 admin, material dashboard bootstrap 5 dashboard, frontend, responsive bootstrap 5 dashboard, material design, material dashboard bootstrap 5 dashboard"
+    />
+    <meta
+      name="description"
+      content="Material Dashboard PRO is a beautiful Bootstrap 5 admin dashboard with a large number of components, designed to look beautiful, clean and organized. If you are looking for a tool to manage dates about your business, this dashboard is the thing for you."
+    />
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="product" />
+    <meta name="twitter:site" content="@creativetim" />
+    <meta
+      name="twitter:title"
+      content="Material Dashboard PRO by Creative Tim"
+    />
+    <meta
+      name="twitter:description"
+      content="Material Dashboard PRO is a beautiful Bootstrap 5 admin dashboard with a large number of components, designed to look beautiful, clean and organized. If you are looking for a tool to manage dates about your business, this dashboard is the thing for you."
+    />
+    <meta name="twitter:creator" content="@creativetim" />
+    <meta
+      name="twitter:image"
+      content="../s3.amazonaws.com/creativetim_bucket/products/51/original/opt_mdp_bs5_thumbnail.jpg"
+    />
+    <!-- Open Graph data -->
+    <meta property="fb:app_id" content="655968634437471" />
+    <meta
+      property="og:title"
+      content="Material Dashboard PRO by Creative Tim"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="default.html" />
+    <meta
+      property="og:image"
+      content="../s3.amazonaws.com/creativetim_bucket/products/51/original/opt_mdp_bs5_thumbnail.jpg"
+    />
+    <meta
+      property="og:description"
+      content="Material Dashboard PRO is a beautiful Bootstrap 5 admin dashboard with a large number of components, designed to look beautiful, clean and organized. If you are looking for a tool to manage dates about your business, this dashboard is the thing for you."
+    />
+    <meta property="og:site_name" content="Creative Tim" />
+    <!--     Fonts and icons     -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,900"
+    />
+    <!-- Nucleo Icons -->
+    <link href="assets/css/nucleo-icons.css" rel="stylesheet" />
+    <link href="assets/css/nucleo-svg.css" rel="stylesheet" />
+      <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Material Icons -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <!-- CSS Files -->
+    <link
+      id="pagestyle"
+      href="assets/css/material-dashboard.mine63c.css?v=3.1.0"
+      rel="stylesheet"
+    />
+    <!-- Anti-flicker snippet (recommended)  -->
+    <style>
+      .async-hide {
+        opacity: 0 !important;
+      }
+    </style>
+
+
+    
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .chart-section {
+      margin-bottom: 50px;
+    }
+
+    select, input[type="date"], button {
+      margin: 10px;
+      padding: 8px;
+    }
+
+    .dashboard-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .chart-card {
+      flex: 1 1 calc(50% - 30px);
+      min-width: 400px;
+      border: 1px solid #ddd;
+      padding: 15px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      background-color: #fafafa;
+    }
+
+    .chart-card canvas {
+      max-height: 300px;
+      width: 100%;
+    }
+
+    .export-btn {
+      margin-top: 10px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+  </style>
+    <script>
+      (function (a, s, y, n, c, h, i, d, e) {
+        s.className += " " + y;
+        h.start = 1 * new Date();
+        h.end = i = function () {
+          s.className = s.className.replace(RegExp(" ?" + y), "");
+        };
+        (a[n] = a[n] || []).hide = h;
+        setTimeout(function () {
+          i();
+          h.end = null;
+        }, c);
+        h.timeout = c;
+      })(window, document.documentElement, "async-hide", "dataLayer", 4000, {
+        "GTM-K9BGS8K": true,
+      });
+    </script>
+    <!-- Analytics-Optimize Snippet -->
+    <script>
+      (function (i, s, o, g, r, a, m) {
+        i["GoogleAnalyticsObject"] = r;
+        (i[r] =
+          i[r] ||
+          function () {
+            (i[r].q = i[r].q || []).push(arguments);
+          }),
+          (i[r].l = 1 * new Date());
+        (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);
+        a.async = 1;
+        a.src = g;
+        m.parentNode.insertBefore(a, m);
+      })(
+        window,
+        document,
+        "script",
+        "../www.google-analytics.com/analytics.js",
+        "ga"
+      );
+      ga("create", "UA-46172202-22", "auto", {
+        allowLinker: true,
+      });
+      ga("set", "anonymizeIp", true);
+      ga("require", "GTM-K9BGS8K");
+      ga("require", "displayfeatures");
+      ga("require", "linker");
+      ga("linker:autoLink", ["2checkout.com", "avangate.com"]);
+    </script>
+    <!-- end Analytics-Optimize Snippet -->
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          "gtm.start": new Date().getTime(),
+          event: "gtm.js",
+        });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "../www.googletagmanager.com/gtm5445.html?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-NKDMSK6");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+
+  <body class="g-sidenav-show bg-gray-100">
+    <!-- Extra details for Live View on GitHub Pages -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-NKDMSK6"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <aside
+      class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-lg fixed-start ms-2 bg-white my-2"
+      id="sidenav-main"
+    >
+      <div class="sidenav-header">
+        <i
+          class="fas fa-times p-3 cursor-pointer text-dark opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
+          aria-hidden="true"
+          id="iconSidenav"
+        ></i>
+        <a class="navbar-brand px-4 py-3 m-0" href="/dashboard" target="_blank">
+          <img
+            src="assets/img/logo-ct-dark.png"
+            class="navbar-brand-img"
+            width="26"
+            height="26"
+            alt="main_logo"
+          />
+          <span class="ms-1 text-sm text-dark">FPMI</span>
+        </a>
+      </div>
+      <hr class="horizontal dark mt-0 mb-2" />
+      <div
+        class="collapse navbar-collapse w-auto h-auto"
+        id="sidenav-collapse-main"
+      >
+        <ul class="navbar-nav">
+          <li class="nav-item mb-2 mt-0">
+            <a
+              data-bs-toggle="collapse"
+              href="#ProfileNav"
+              class="nav-link text-dark"
+              aria-controls="ProfileNav"
+              role="button"
+              aria-expanded="false"
+            >
+              <img src="assets/img/team-3.jpg" class="avatar" />
+              <span class="nav-link-text ms-2 ps-1">Admin</span>
+            </a>
+            <div class="collapse" id="ProfileNav" style="">
+              <ul>
+                <li class="nav-item">
+                  <a class="nav-link text-dark" href="/logout">
+                    <span class="sidenav-mini-icon"> L </span>
+                    <span class="sidenav-normal ms-3 ps-1"> Logout </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <hr class="horizontal dark mt-0" />
+          <li class="nav-item">
+            <a
+              data-bs-toggle="collapse"
+              href="#dashboardsExamples"
+              class="nav-link text-dark active"
+              aria-controls="dashboardsExamples"
+              role="button"
+              aria-expanded="false"
+            >
+              <i class="material-symbols-rounded opacity-5">space_dashboard</i>
+              <span class="nav-link-text ms-1 ps-1">Menu</span>
+            </a>
+            <div class="collapse show" id="dashboardsExamples">
+              <ul class="nav">
+                <li class="nav-item active">
+                  <a class="nav-link text-dark active" href="/dashboard">
+                    <span class="sidenav-mini-icon"> D </span>
+                    <span class="sidenav-normal ms-1 ps-1"> Dashboard </span>
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link text-dark" href="/reports">
+                    <span class="sidenav-mini-icon"> A </span>
+                    <span class="sidenav-normal ms-1 ps-1"> Reports </span>
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link text-dark" href="/maps">
+                    <span class="sidenav-mini-icon"> M </span>
+                    <span class="sidenav-normal ms-1 ps-1"> District Map </span>
+                  </a>
+                </li>
+
+                  <li class="nav-item">
+                  <a class="nav-link text-dark" href="/mapsite">
+                    <span class="sidenav-mini-icon"> S </span>
+                    <span class="sidenav-normal ms-1 ps-1"> Site Maps </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main
+      class="main-content position-relative max-height-vh-100 h-100 border-radius-lg"
+    >
+      <!-- Navbar -->
+      <nav
+        class="navbar navbar-main navbar-expand-lg position-sticky mt-2 top-1 px-0 py-1 mx-3 shadow-none border-radius-lg z-index-sticky"
+        id="navbarBlur"
+        data-scroll="true"
+      >
+        <div class="container-fluid py-1 px-2">
+          <div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none">
+            <a href="javascript:;" class="nav-link text-body p-0">
+              <div class="sidenav-toggler-inner">
+                <i class="sidenav-toggler-line"></i>
+                <i class="sidenav-toggler-line"></i>
+                <i class="sidenav-toggler-line"></i>
+              </div>
+            </a>
+          </div>
+          <nav aria-label="breadcrumb" class="ps-2">
+            <ol class="breadcrumb bg-transparent mb-0 p-0">
+              <li class="breadcrumb-item text-sm">
+                <a class="opacity-5 text-dark" href="javascript:;">FPMI</a>
+              </li>
+              <li
+                class="breadcrumb-item text-sm text-dark active font-weight-bold"
+                aria-current="page"
+              >
+                Dashboard
+              </li>
+            </ol>
+          </nav>
+          <div
+            class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4"
+            id="navbar"
+          >
+            <div class="ms-md-auto pe-md-3 d-flex align-items-center">
+              <div class="input-group input-group-outline">
+                <label class="form-label">Search here</label>
+                <input type="text" class="form-control" />
+              </div>
+            </div>
+            <ul class="navbar-nav justify-content-end">
+              <li class="nav-item">
+                <a
+                  href="/"
+                  class="px-1 py-0 nav-link line-height-0"
+                  target="_blank"
+                >
+                  <i class="material-symbols-rounded"> account_circle </i>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="javascript:;" class="nav-link py-0 px-1 line-height-0">
+                  <i class="material-symbols-rounded fixed-plugin-button-nav">
+                    settings
+                  </i>
+                </a>
+              </li>
+              <li class="nav-item dropdown py-0 pe-3">
+                <a
+                  href="javascript:;"
+                  class="nav-link py-0 px-1 position-relative line-height-0"
+                  id="dropdownMenuButton"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="material-symbols-rounded"> notifications </i>
+                  <span
+                    class="position-absolute top-5 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2"
+                  >
+                    <span class="small">11</span>
+                    <span class="visually-hidden">unread notifications</span>
+                  </span>
+                </a>
+                <ul
+                  class="dropdown-menu dropdown-menu-end p-2 me-sm-n4"
+                  aria-labelledby="dropdownMenuButton"
+                >
+                  <li class="mb-2">
+                    <a
+                      class="dropdown-item border-radius-md"
+                      href="javascript:;"
+                    >
+                      <div class="d-flex align-items-center py-1">
+                        <span class="material-symbols-rounded">email</span>
+                        <div class="ms-2">
+                          <h6 class="text-sm font-weight-normal my-auto">
+                            Check new messages
+                          </h6>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a
+                      class="dropdown-item border-radius-md"
+                      href="javascript:;"
+                    >
+                      <div class="d-flex align-items-center py-1">
+                        <span class="material-symbols-rounded">podcasts</span>
+                        <div class="ms-2">
+                          <h6 class="text-sm font-weight-normal my-auto">
+                            Manage podcast session
+                          </h6>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item border-radius-md"
+                      href="javascript:;"
+                    >
+                      <div class="d-flex align-items-center py-1">
+                        <span class="material-symbols-rounded"
+                          >shopping_cart</span
+                        >
+                        <div class="ms-2">
+                          <h6 class="text-sm font-weight-normal my-auto">
+                            Payment successfully completed
+                          </h6>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+                <a
+                  href="javascript:;"
+                  class="nav-link text-body p-0"
+                  id="iconNavbarSidenav"
+                >
+                  <div class="sidenav-toggler-inner">
+                    <i class="sidenav-toggler-line"></i>
+                    <i class="sidenav-toggler-line"></i>
+                    <i class="sidenav-toggler-line"></i>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <!-- End Navbar -->
+      <div class="container-fluid py-2">
+        {% comment %} <div class="row">
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Most Expensive Commodity
+                </p>
+                <h6 id="most-expensive-name" class="text-xs text-secondary">
+                  Loading...
+                </h6>
+                <h5 id="most-expensive-price" class="font-weight-bolder">
+                  $0.00
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Least Expensive Commodity
+                </p>
+                <h6 id="least-expensive-name" class="text-xs text-secondary">
+                  Loading...
+                </h6>
+                <h5 id="least-expensive-price" class="font-weight-bolder">
+                  $0.00
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Monthly Price Change
+                </p>
+                <h5 id="monthly-price-change" class="font-weight-bolder">
+                  $0.00
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Avg Price This Month
+                </p>
+                <h5 id="avg-price" class="font-weight-bolder">$0.00</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Highest Rising Commodity
+                </p>
+                <h5 id="highest-rising-commodity" class="font-weight-bolder">
+                  Loading...
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Most Volatile Market
+                </p>
+                <h5 id="most-volatile-market" class="font-weight-bolder">
+                  Loading...
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">Latest Data Date</p>
+                <h5 id="latest-data-date" class="font-weight-bolder">
+                  Loading...
+                </h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">Entries This Month</p>
+                <h5 id="entries-this-month" class="font-weight-bolder">0</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-sm-6">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">
+                  Sentinel Sites Reporting
+                </p>
+                <h5 id="sites-reporting" class="font-weight-bolder">0</h5>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <div class="card">
+              <div class="card-body">
+                <p class="text-sm mb-1 font-weight-bold">Currencies Tracked</p>
+                <h5 id="currencies-tracked" class="font-weight-bolder">0</h5>
+              </div>
+            </div>
+          </div>
+        </div> {% endcomment %}
+
+        <div class="row mt-4">
+          <div class="col-lg-12 col-sm-6 mt-sm-0 mt-4">
+            <div class="card">
+              <div class="card-header pb-0 p-3">
+                <div class="d-flex justify-content-between">
+                  <div class="card mb-4 shadow-sm rounded-4" id="selectionCard">
+                    <form id="ajaxForm">
+                      <div class="card-body">
+                        <h6 class="card-title mb-3">
+                          Price Trends per commodity by Site
+                        </h6>
+
+                        <div class="row align-items-end g-2">
+                          <div class="col-md-3">
+                            <label for="commoditySelect" class="form-label"
+                              >Commodity</label
+                            >
+                            <select
+                              id="commoditySelect"
+                              name="commodity"
+                              class="form-select"
+                            >
+                              <option disabled selected>Loading...</option>
+                            </select>
+                          </div>
+
+                          <div class="col-md-3">
+                            <label for="marketSelect" class="form-label"
+                              >Market</label
+                            >
+                            <select
+                              id="marketSelect"
+                              name="market"
+                              class="form-select"
+                            >
+                              <option disabled selected>Loading...</option>
+                            </select>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label for="startDate" class="form-label"
+                              >Start Date</label
+                            >
+                            <input
+                              type="date"
+                              id="startDate"
+                              name="start_date"
+                              class="form-control"
+                            />
+                          </div>
+
+                          <div class="col-md-2">
+                            <label for="endDate" class="form-label"
+                              >End Date</label
+                            >
+                            <input
+                              type="date"
+                              id="endDate"
+                              name="end_date"
+                              class="form-control"
+                            />
+                          </div>
+
+                          <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-primary mt-4">
+                              Submit
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-3">
+                <h6 class="card-title">Price Trends</h6>
+
+                <div class="chart mb-5 text-center">
+                  <h6 class="text-center">ZIG Prices</h6>
+                  <canvas id="zigPriceTrendChart" height="100"></canvas>
+                  <button
+                    class="btn btn-sm btn-success mt-2"
+                    onclick="exportChart('zigPriceTrendChart', 'ZIG_Prices')"
+                  >
+                    Export ZIG Chart
+                  </button>
+                </div>
+
+                <div class="chart text-center">
+                  <h6 class="text-center">USD Prices</h6>
+                  <canvas id="usdPriceTrendChart" height="100"></canvas>
+                  <button
+                    class="btn btn-sm btn-primary mt-2"
+                    onclick="exportChart('usdPriceTrendChart', 'USD_Prices')"
+                  >
+                    Export USD Chart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-lg-12 col-sm-6 mt-sm-0 mt-4">
+            <div class="card">
+              <div class="card-header pb-0 p-3">
+                <div class="d-flex justify-content-between">
+
+              <div class="card-body p-3">
+                <!-- Unified AJAX Filter Form -->
+                <div class="card mb-4 shadow-sm rounded-4" id="selectionCard">
+                  <div class="card-body">
+                    <h6 class="card-title mb-3">
+                      Commodity Availability Dashboard
+                    </h6>
+                  <div class="filters d-flex flex-wrap align-items-end gap-3">
+                      <div class="form-group">
+                        <label for="commoditySelect" class="form-label">Commodity:</label>
+                        <select id="commoditySelect1" class="form-select"></select>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="marketSelect" class="form-label">Market:</label>
+                        <select id="marketSelect1" class="form-select"></select>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="startDate" class="form-label">Start Date:</label>
+                        <input type="date" id="startDate1" class="form-control" />
+                      </div>
+
+                      <div class="form-group">
+                        <label for="endDate" class="form-label">End Date:</label>
+                        <input type="date" id="endDate1" class="form-control" />
+                      </div>
+
+                      <div class="form-group align-self-center">
+                        <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                      </div>
+                  </div>
+
+                </div>
+
+              </div>
+              </div>
+            </div>
+          <div>
+
+  <div class="dashboard-row">
+    <div class="chart-card mt-2 mb-4">
+      <h6>1. Markets Where Commodity is Available</h6>
+      <canvas id="marketsChart"></canvas>
+      <button class="export-btn btn btn-sm btn-success mt-2 mb-4" onclick="exportChart(marketsChart, 'Markets_Availability')">📥 Export Chart</button>
+      <table id="marketsTable" class="display mt-4"" style="width:100%">
+        <thead><tr><th>Market</th><th>Dates Available</th></tr></thead>
+      </table>
+    </div>
+
+  <div class="chart-card mt-2 mb-4">
+      <h6>2. Commodities Available in a Market</h6>
+      <canvas id="commoditiesChart"></canvas>
+      <button class="export-btn btn btn-sm btn-success mt-2 mb-4" onclick="exportChart(commoditiesChart, 'Commodities_in_Market')">📥 Export Chart</button>
+      <table id="commoditiesTable" class="display mt-4"" style="width:100%">
+        <thead><tr><th>Commodity</th><th>Dates Available</th></tr></thead>
+      </table>
+    </div>
+
+  <div class="chart-card mt-2 mb-4">
+      <h6>3. Availability Trend Over Time</h6>
+      <canvas id="trendChart"></canvas>
+      <button class="export-btn btn btn-sm btn-success mt-2" onclick="exportChart(trendChart, 'Availability_Trend')">📥 Export Chart</button>
+      <table id="trendTable" class="display mt-4" style="width:100%">
+        <thead><tr><th>Date</th><th>Available</th></tr></thead>
+      </table>
+    </div>
+
+  <div class="chart-card mt-2 mb-4">
+      <h6>4. Commodity Availability Classification</h6>
+      <canvas id="classificationChart"></canvas>
+      <button class="export-btn btn btn-sm btn-success mt-2" onclick="exportChart(classificationChart, 'Classification')">📥 Export Chart</button>
+      <table id="classificationTable" class="display mt-4" style="width:100%">
+        <thead><tr><th>Classification</th><th>Market Count</th></tr></thead>
+      </table>
+    </div>
+  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+          <div class="row mt-4">
+          <div class="col-lg-12 col-sm-6 mt-sm-0 mt-4">
+            <div class="card">
+              <div class="card-header pb-0 p-3">
+                <div class="d-flex justify-content-between">
+                  <div class="card mb-4 shadow-sm rounded-4" id="selectionCard">
+                    <div class="container">
+  <div class="row g-2 align-items-center">
+    
+    <div class="col-md-2">
+      <label style="font-weight: bold;">Commodity:</label>
+      <select id="commodity-select" class="form-select" style="border: 2px solid #333; padding: 5px;">
+        <option value="">-- Select --</option>
+        {% for commodity in commodities %}
+          <option value="{{ commodity.id }}">{{ commodity.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label style="font-weight: bold;">Start Date:</label>
+      <input type="date" id="start-date" class="form-control" style="border: 2px solid #333; padding: 5px;">
+    </div>
+
+    <div class="col-md-2">
+      <label style="font-weight: bold;">End Date:</label>
+      <input type="date" id="end-date" class="form-control" style="border: 2px solid #333; padding: 5px;">
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+      <button onclick="loadFilteredMarkets()" class="btn btn-primary w-100" style="border: 2px solid #333; padding: 8px;">Search</button>
+    </div>
+
+  </div>
+</div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-3">
+                <h6 class="card-title">Price Trends</h6>
+
+                <div class="chart mb-5 text-center">
+                   <div id="map"></div>
+
+                </div>
+
+               
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="footer py-4">
+          <div class="container-fluid">
+            <div class="row align-items-center justify-content-lg-between">
+              <div class="col-lg-6 mb-lg-0 mb-4">
+                <div
+                  class="copyright text-center text-sm text-muted text-lg-start"
+                >
+                  ©
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  , made with <i class="fa fa-heart"></i> by
+                  <a href="/" class="font-weight-bold" target="_blank"
+                    >Vault ITS</a
+                  >
+                  for a better web.
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <ul
+                  class="nav nav-footer justify-content-center justify-content-lg-end"
+                >
+                  <li class="nav-item">
+                    <a
+                      href="https://www.creative-tim.com/"
+                      class="nav-link text-muted"
+                      target="_blank"
+                      >Vault ITS</a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      href="https://www.creative-tim.com/presentation"
+                      class="nav-link text-muted"
+                      target="_blank"
+                      >About Us</a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      href="https://www.creative-tim.com/blog"
+                      class="nav-link text-muted"
+                      target="_blank"
+                      >Blog</a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      href="https://www.creative-tim.com/license"
+                      class="nav-link pe-0 text-muted"
+                      target="_blank"
+                      >License</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+    <div class="fixed-plugin">
+      <a class="fixed-plugin-button text-dark position-fixed px-3 py-2">
+        <i class="material-symbols-rounded py-2">settings</i>
+      </a>
+      <div class="card shadow-lg">
+        <div class="card-header pb-0 pt-3">
+          <div class="float-start">
+            <h5 class="mt-3 mb-0">Material UI Configurator</h5>
+            <p>See our dashboard options.</p>
+          </div>
+          <div class="float-end mt-4">
+            <button
+              class="btn btn-link text-dark p-0 fixed-plugin-close-button"
+            >
+              <i class="material-symbols-rounded">clear</i>
+            </button>
+          </div>
+          <!-- End Toggle Button -->
+        </div>
+        <hr class="horizontal dark my-1" />
+        <div class="card-body pt-sm-3 pt-0">
+          <!-- Sidebar Backgrounds -->
+          <div>
+            <h6 class="mb-0">Sidebar Colors</h6>
+          </div>
+          <a href="javascript:void(0)" class="switch-trigger background-color">
+            <div class="badge-colors my-2 text-start">
+              <span
+                class="badge filter bg-gradient-primary"
+                data-color="primary"
+                onclick="sidebarColor(this)"
+              ></span>
+              <span
+                class="badge filter bg-gradient-dark active"
+                data-color="dark"
+                onclick="sidebarColor(this)"
+              ></span>
+              <span
+                class="badge filter bg-gradient-info"
+                data-color="info"
+                onclick="sidebarColor(this)"
+              ></span>
+              <span
+                class="badge filter bg-gradient-success"
+                data-color="success"
+                onclick="sidebarColor(this)"
+              ></span>
+              <span
+                class="badge filter bg-gradient-warning"
+                data-color="warning"
+                onclick="sidebarColor(this)"
+              ></span>
+              <span
+                class="badge filter bg-gradient-danger"
+                data-color="danger"
+                onclick="sidebarColor(this)"
+              ></span>
+            </div>
+          </a>
+          <!-- Sidenav Type -->
+          <div class="mt-3">
+            <h6 class="mb-0">Sidenav Type</h6>
+            <p class="text-sm">Choose between different sidenav types.</p>
+          </div>
+          <div class="d-flex">
+            <button
+              class="btn bg-gradient-dark px-3 mb-2"
+              data-class="bg-gradient-dark"
+              onclick="sidebarType(this)"
+            >
+              Dark
+            </button>
+            <button
+              class="btn bg-gradient-dark px-3 mb-2 ms-2"
+              data-class="bg-transparent"
+              onclick="sidebarType(this)"
+            >
+              Transparent
+            </button>
+            <button
+              class="btn bg-gradient-dark px-3 mb-2 active ms-2"
+              data-class="bg-white"
+              onclick="sidebarType(this)"
+            >
+              White
+            </button>
+          </div>
+          <p class="text-sm d-xl-none d-block mt-2">
+            You can change the sidenav type just on desktop view.
+          </p>
+          <!-- Navbar Fixed -->
+          <div class="mt-3 d-flex">
+            <h6 class="mb-0">Navbar Fixed</h6>
+            <div class="form-check form-switch ps-0 ms-auto my-auto">
+              <input
+                class="form-check-input mt-1 ms-auto"
+                type="checkbox"
+                id="navbarFixed"
+                onclick="navbarFixed(this)"
+              />
+            </div>
+          </div>
+          <hr class="horizontal dark my-3" />
+          <div class="mt-2 d-flex">
+            <h6 class="mb-0">Sidenav Mini</h6>
+            <div class="form-check form-switch ps-0 ms-auto my-auto">
+              <input
+                class="form-check-input mt-1 ms-auto"
+                type="checkbox"
+                id="navbarMinimize"
+                onclick="navbarMinimize(this)"
+              />
+            </div>
+          </div>
+          <hr class="horizontal dark my-3" />
+          <div class="mt-2 d-flex">
+            <h6 class="mb-0">Light / Dark</h6>
+            <div class="form-check form-switch ps-0 ms-auto my-auto">
+              <input
+                class="form-check-input mt-1 ms-auto"
+                type="checkbox"
+                id="dark-version"
+                onclick="darkMode(this)"
+              />
+            </div>
+          </div>
+          <hr class="horizontal dark my-sm-4" />
+          <a
+            class="btn bg-gradient-primary w-100"
+            href="https://www.creative-tim.com/product/material-dashboard-pro"
+            >Buy now</a
+          >
+          <a
+            class="btn bg-gradient-info w-100"
+            href="https://www.creative-tim.com/product/material-dashboard"
+            >Free demo</a
+          >
+          <a
+            class="btn btn-outline-dark w-100"
+            href="https://www.creative-tim.com/learning-lab/bootstrap/overview/material-dashboard"
+            >View documentation</a
+          >
+          <div class="w-100 text-center">
+            <a
+              class="github-button"
+              href="https://github.com/creativetimofficial/material-dashboard"
+              data-icon="octicon-star"
+              data-size="large"
+              data-show-count="true"
+              aria-label="Star creativetimofficial/material-dashboard on GitHub"
+              >Star</a
+            >
+            <h6 class="mt-3">Thank you for sharing!</h6>
+            <a
+              href="https://twitter.com/intent/tweet?text=Check%20Material%20UI%20Dashboard%20PRO%20made%20by%20%40CreativeTim%20%23webdesign%20%23dashboard%20%23bootstrap5&amp;url=https%3A%2F%2Fwww.creative-tim.com%2Fproduct%2Fsoft-ui-dashboard-pro"
+              class="btn btn-dark mb-0 me-2"
+              target="_blank"
+            >
+              <i class="fab fa-twitter me-1" aria-hidden="true"></i> Tweet
+            </a>
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u=https://www.creative-tim.com/product/material-dashboard-pro"
+              class="btn btn-dark mb-0 me-2"
+              target="_blank"
+            >
+              <i class="fab fa-facebook-square me-1" aria-hidden="true"></i>
+              Share
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--   Core JS Files   -->
+
+    <!-- Load jQuery FIRST -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- jQuery + DataTables -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- Then your custom script -->
+    <script>
+      $(document).ready(function () {
+        console.log("✅ Script running");
+
+        $.ajax({
+          url: "/api/dashboard/",
+          method: "GET",
+          success: function (data) {
+            console.log("✅ Data loaded:", data);
+
+            $("#most-expensive-name").text(
+              data.most_expensive.commodity + " - " + data.most_expensive.market
+            );
+            $("#most-expensive-price").text("$" + data.most_expensive.price);
+
+            $("#least-expensive-name").text(
+              data.least_expensive.commodity +
+                " - " +
+                data.least_expensive.market
+            );
+            $("#least-expensive-price").text("$" + data.least_expensive.price);
+
+            $("#monthly-price-change").text("$" + data.monthly_price_change);
+            $("#avg-price").text("$" + data.avg_price_this_month);
+
+            $("#highest-rising-commodity").text(data.highest_rising_commodity);
+            $("#most-volatile-market").text(data.most_volatile_market);
+
+            $("#latest-data-date").text(data.latest_data_date);
+            $("#entries-this-month").text(data.entries_this_month);
+
+            $("#sites-reporting").text(data.sites_reporting);
+            $("#currencies-tracked").text(data.currencies_tracked.join(", "));
+          },
+          error: function (xhr, status, error) {
+            console.error("❌ AJAX error:", status, error);
+          },
+        });
+      });
+    </script>
+
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+    <script src="assets/js/plugins/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/plugins/smooth-scrollbar.min.js"></script>
+    <!-- Kanban scripts -->
+    <script src="assets/js/plugins/dragula/dragula.min.js"></script>
+    <script src="assets/js/plugins/jkanban/jkanban.min.js"></script>
+    <script src="assets/js/plugins/chartjs.min.js"></script>
+
+    <script>
+      var win = navigator.platform.indexOf("Win") > -1;
+      if (win && document.querySelector("#sidenav-scrollbar")) {
+        var options = {
+          damping: "0.5",
+        };
+        Scrollbar.init(document.querySelector("#sidenav-scrollbar"), options);
+      }
+    </script>
+
+    <script>
+      function exportChart(canvasId, filename) {
+        const canvas = document.getElementById(canvasId);
+        if (canvas && canvas.toDataURL) {
+          const link = document.createElement("a");
+          link.href = canvas.toDataURL("image/png");
+          link.download = filename + ".png";
+          link.click();
+        } else {
+          console.error("Canvas not found or chart not rendered yet.");
+        }
+      }
+    </script>
+
+  <script>
+    let commodityId, marketId;
+    let marketsChart, commoditiesChart, trendChart, classificationChart;
+
+    const today = new Date().toISOString().split('T')[0];
+    const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 3)).toISOString().split('T')[0];
+
+    document.getElementById("startDate1").value = threeMonthsAgo;
+    document.getElementById("endDate1").value = today;
+
+    function exportChart(chartInstance, fileName) {
+      const link = document.createElement('a');
+      link.download = `${fileName}.png`;
+      link.href = chartInstance.toBase64Image();
+      link.click();
+    }
+
+    function populateFilters() {
+      $.get("/api/chart-data/?chartType=filters", function (data) {
+        const commodities = data.commodities;
+        const markets = data.markets;
+
+        console.log(data)
+        const $commoditySelect = $("#commoditySelect1");
+        const $marketSelect = $("#marketSelect1");
+
+        $commoditySelect.empty();
+        $marketSelect.empty();
+
+        commodities.forEach(c => {
+          $commoditySelect.append(new Option(c.name, c.id));
+        });
+
+        markets.forEach(m => {
+          $marketSelect.append(new Option(m.name, m.id));
+        });
+
+        commodityId = commodities[0].id;
+        marketId = markets[0].id;
+
+        $("#commoditySelect1").val(commodityId);
+        $("#marketSelect1").val(marketId);
+
+        loadAllChartsAndTables();
+      });
+    }
+
+    function loadAllChartsAndTables() {
+      const start = $("#startDate1").val();
+      const end = $("#endDate1").val();
+      commodityId = $("#commoditySelect1").val();
+      marketId = $("#marketSelect1").val();
+
+      // 1. Markets Where Commodity is Available
+      $.getJSON(`/api/chart-data/?chartType=markets_for_commodity&commodity_id=${commodityId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (marketsChart) marketsChart.destroy();
+        marketsChart = new Chart(document.getElementById("marketsChart"), {
+          type: "bar",
+          data: {
+            labels: data.map(d => d.market),
+            datasets: [{
+              label: "Available Days",
+              data: data.map(d => d.dates.length),
+              backgroundColor: "rgba(54, 162, 235, 0.6)"
+            }]
+          }
+        });
+$('#marketsTable').DataTable({ 
+  data: data.map(d => [
+    d.market, 
+    d.dates
+      .map(dateStr => {
+        const date = new Date(dateStr);
+        return date.toLocaleString('default', { month: 'short', year: 'numeric' });
+      })
+      .join(", ")
+  ]), 
+  destroy: true 
+});
+      });
+
+      // 2. Commodities in Market
+      $.getJSON(`/api/chart-data/?chartType=commodities_in_market&market_id=${marketId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (commoditiesChart) commoditiesChart.destroy();
+        commoditiesChart = new Chart(document.getElementById("commoditiesChart"), {
+          type: "bar",
+          data: {
+            labels: data.map(d => d.commodity),
+            datasets: [{
+              label: "Available Days",
+              data: data.map(d => d.dates.length),
+              backgroundColor: "rgba(255, 99, 132, 0.6)"
+            }]
+          }
+        });
+$('#commoditiesTable').DataTable({
+  data: data.map(d => [d.commodity, d.dates.join(", ")]),
+  destroy: true,
+  dom: '<"d-flex justify-content-between align-items-center mb-2"lf>t<"d-flex justify-content-between mt-2"ip>',
+  columns: [
+    { title: "Commodity" },
+    { title: "Available Dates" }
+  ]
+});
+      });
+
+      // 3. Availability Trend
+      $.getJSON(`/api/chart-data/?chartType=availability_trend&commodity_id=${commodityId}&market_id=${marketId}&start_date=${start}&end_date=${end}`, function (data) {
+        if (trendChart) trendChart.destroy();
+        trendChart = new Chart(document.getElementById("trendChart"), {
+          type: "line",
+          data: {
+            labels: data.map(d => d.date),
+            datasets: [{
+              label: "Available (1 = Yes, 0 = No)",
+              data: data.map(d => d.available ? 1 : 0),
+              borderColor: "rgba(75, 192, 192, 1)",
+              fill: false
+            }]
+          }
+        });
+$('#trendTable').DataTable({ 
+  data: data.map(d => [
+    new Date(d.date).toLocaleString('default', { month: 'short', year: 'numeric' }),
+    d.available ? "Yes" : "No"
+  ]), 
+  destroy: true 
+});
+      });
+
+      // 4. Classification Chart
+      $.getJSON(`/api/chart-data/?chartType=availability_classification&commodity_id=${commodityId}&start_date=${start}&end_date=${end}`, function (data) {
+        const labels = Object.keys(data);
+        const values = Object.values(data);
+
+        if (classificationChart) classificationChart.destroy();
+        classificationChart = new Chart(document.getElementById("classificationChart"), {
+          type: "pie",
+          data: {
+            labels,
+            datasets: [{
+              label: "Market Classification",
+              data: values,
+              backgroundColor: [
+                "rgba(75, 192, 192, 0.6)",
+                "rgba(255, 159, 64, 0.6)",
+                "rgba(255, 205, 86, 0.6)",
+                "rgba(201, 203, 207, 0.6)"
+              ]
+            }]
+          }
+        });
+        $('#classificationTable').DataTable({ data: labels.map((label, i) => [label, values[i]]), destroy: true });
+      });
+    }
+
+    $("#applyFilters").on("click", function () {
+      loadAllChartsAndTables();
+    });
+
+    $(document).ready(function () {
+      populateFilters();
+
+      // Auto-refresh on dropdown/date change
+      $("#commoditySelect1, #marketSelect1, #startDate1, #endDate1").on("change", function () {
+        loadAllChartsAndTables();
+      });
+    });
+  </script>
+
+    <script>
+      $(document).ready(function () {
+        let zigChart, usdChart;
+
+        // Utility: Format date to YYYY-MM-DD
+        function formatDate(date) {
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, "0");
+          const day = String(date.getDate()).padStart(2, "0");
+          return `${year}-${month}-${day}`;
+        }
+
+        // Set default date range to last 3 months
+        const today = new Date();
+        const threeMonthsAgo = new Date();
+        threeMonthsAgo.setMonth(today.getMonth() - 3);
+
+        $("#startDate").val(formatDate(threeMonthsAgo));
+        $("#endDate").val(formatDate(today));
+
+        // Load dropdown data (commodity and market only)
+        $.ajax({
+          url: "/api/dropdowns/",
+          type: "GET",
+          success: function (data) {
+            // Populate commodities
+            const commoditySelect = $("#commoditySelect");
+            commoditySelect.empty();
+            data.commodities.forEach((item, index) => {
+              const selected = index === 0 ? "selected" : "";
+              commoditySelect.append(
+                `<option value="${item.id}" ${selected}>${item.name}</option>`
+              );
+            });
+
+            // Populate markets
+            const marketSelect = $("#marketSelect");
+            marketSelect.empty();
+            data.markets.forEach((item, index) => {
+              const selected = index === 0 ? "selected" : "";
+              marketSelect.append(
+                `<option value="${item.id}" ${selected}>${item.name}</option>`
+              );
+            });
+
+            // Trigger chart loading after dropdowns are ready
+            fetchData();
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading dropdown data:", error);
+          },
+        });
+
+        // Handle form submit
+        $("#ajaxForm").on("submit", function (e) {
+          e.preventDefault();
+          fetchData();
+        });
+
+        // Fetch and load chart data
+        function fetchData() {
+          const commodity = $("#commoditySelect").val();
+          const market = $("#marketSelect").val();
+          const startDate = $("#startDate").val();
+          const endDate = $("#endDate").val();
+
+          const params = new URLSearchParams({
+            commodity,
+            market,
+            start_date: startDate,
+            end_date: endDate,
+          });
+
+          fetch(`/api/price-data/?${params}`)
+            .then((res) => res.json())
+            .then((data) => {
+              renderCharts(data.dates, data.zig, data.usd);
+            })
+            .catch((err) => console.error("Fetch error:", err));
+        }
+
+        // Render two separate charts
+        function renderCharts(labels, zigData, usdData) {
+          if (zigChart) zigChart.destroy();
+          if (usdChart) usdChart.destroy();
+
+          zigChart = new Chart(document.getElementById("zigPriceTrendChart"), {
+            type: "line",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "ZIG Price",
+                  data: zigData,
+                  borderColor: "green",
+                  backgroundColor: "rgba(0, 128, 0, 0.1)",
+                  tension: 0.3,
+                },
+              ],
+            },
+          });
+
+          usdChart = new Chart(document.getElementById("usdPriceTrendChart"), {
+            type: "line",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "USD Price",
+                  data: usdData,
+                  borderColor: "blue",
+                  backgroundColor: "rgba(0, 0, 255, 0.1)",
+                  tension: 0.3,
+                },
+              ],
+            },
+          });
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.3.0/dist/chartjs-chart-matrix.min.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+      let barChart, pieChart, lineChart;
+
+      function fetchChartData() {
+        const params = $("#availabilityFilterForm").serialize();
+
+        $.getJSON("/availability-data/?" + params, function (data) {
+          renderBarChart(data.bar_chart);
+          renderPieChart(data.pie_chart);
+          renderLineChart(data.line_chart);
+          renderHeatmap(data.heatmap_data);
+        });
+      }
+
+      $("#availabilityFilterForm").on("submit", function (e) {
+        e.preventDefault();
+        fetchChartData();
+      });
+
+      // --- Chart Functions ---
+
+      function renderBarChart(data) {
+        const labels = Object.keys(data);
+        const available = labels.map((m) => data[m]["Available"] || 0);
+        const unavailable = labels.map((m) => data[m]["Unavailable"] || 0);
+
+        if (barChart) barChart.destroy();
+        barChart = new Chart(document.getElementById("availabilityBarChart"), {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Available",
+                backgroundColor: "#4CAF50",
+                data: available,
+              },
+              {
+                label: "Unavailable",
+                backgroundColor: "#F44336",
+                data: unavailable,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "top" } },
+            scales: { x: { stacked: true }, y: { stacked: true } },
+          },
+        });
+      }
+
+      function renderPieChart(data) {
+        if (!data) return;
+        if (pieChart) pieChart.destroy();
+        pieChart = new Chart(document.getElementById("availabilityPieChart"), {
+          type: "pie",
+          data: {
+            labels: ["Available", "Unavailable"],
+            datasets: [
+              {
+                data: [data["Available"] || 0, data["Unavailable"] || 0],
+                backgroundColor: ["#4CAF50", "#F44336"],
+              },
+            ],
+          },
+        });
+      }
+
+      function renderLineChart(data) {
+        const labels = Object.keys(data).sort();
+        const available = labels.map((d) => data[d]["Available"] || 0);
+        const unavailable = labels.map((d) => data[d]["Unavailable"] || 0);
+
+        if (lineChart) lineChart.destroy();
+        lineChart = new Chart(
+          document.getElementById("availabilityLineChart"),
+          {
+            type: "line",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "Available",
+                  data: available,
+                  borderColor: "#4CAF50",
+                  fill: false,
+                },
+                {
+                  label: "Unavailable",
+                  data: unavailable,
+                  borderColor: "#F44336",
+                  fill: false,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { position: "top" } },
+            },
+          }
+        );
+      }
+
+      function renderHeatmap(data) {
+        const ctx = document
+          .getElementById("availabilityHeatmap")
+          .getContext("2d");
+
+        const labelsX = [...new Set(data.map((d) => d.date))];
+        const labelsY = [...new Set(data.map((d) => d.market))];
+
+        const matrixData = data.map((d) => ({
+          x: d.date,
+          y: d.market,
+          v: d.available ? d.count : -d.count,
+        }));
+
+        new Chart(ctx, {
+          type: "matrix",
+          data: {
+            datasets: [
+              {
+                label: "Availability",
+                data: matrixData,
+                backgroundColor(context) {
+                  const value = context.dataset.data[context.dataIndex].v;
+                  return value > 0 ? "#4CAF50" : "#F44336";
+                },
+                width: ({ chart }) => chart.chartArea.width / labelsX.length,
+                height: ({ chart }) => chart.chartArea.height / labelsY.length,
+              },
+            ],
+          },
+          options: {
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    `${ctx.raw.y} - ${ctx.raw.x}: ${Math.abs(ctx.raw.v)}`,
+                },
+              },
+            },
+            scales: {
+              x: { type: "category", labels: labelsX, position: "top" },
+              y: { type: "category", labels: labelsY },
+            },
+          },
+        });
+      }
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        $.getJSON("/filter-options/", function (data) {
+          // Populate Commodity Dropdown
+          const $commodity = $("#commodityFilter");
+          $commodity
+            .empty()
+            .append('<option value="">All Commodities</option>');
+          data.commodities.forEach(function (item) {
+            $commodity.append(
+              `<option value="${item.id}">${item.label}</option>`
+            );
+          });
+
+          // Populate Market Dropdown
+          const $market = $("#marketFilter");
+          $market.empty().append('<option value="">All Markets</option>');
+          data.markets.forEach(function (item) {
+            $market.append(`<option value="${item.id}">${item.label}</option>`);
+          });
+        });
+
+        // Optional: trigger charts immediately on page load
+        fetchChartData();
+      });
+    </script>
+
+
+
+    
+    <script>
+        const map = L.map('map').setView([0, 0], 5);
+        const markerGroup = L.layerGroup().addTo(map);
+
+        const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const customIcon = L.icon({
+            iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -30]
+        });
+
+        function loadFilteredMarkets() {
+            const commodityId = document.getElementById('commodity-select').value;
+            const startDate = document.getElementById('start-date').value;
+            const endDate = document.getElementById('end-date').value;
+
+            if (!commodityId || !startDate || !endDate) {
+                alert('Please select a commodity and date range.');
+                return;
+            }
+
+            fetch(`/market-filtered-data/?commodity_id=${commodityId}&start_date=${startDate}&end_date=${endDate}`)
+                .then(res => res.json())
+                .then(data => {
+                    markerGroup.clearLayers();
+                    const bounds = [];
+
+                    data.forEach(market => {
+                        const marker = L.marker([market.latitude, market.longitude], { icon: customIcon }).addTo(markerGroup);
+                        marker.bindTooltip(market.name, { permanent: true, direction: 'top', offset: [0, -20] });
+                        marker.bindPopup(`<strong>${market.name}</strong><br>Type: ${market.classification}`);
+                        bounds.push([market.latitude, market.longitude]);
+                    });
+
+                    if (bounds.length > 0) {
+                        map.fitBounds(bounds);
+                    }
+                });
+        }
+    </script>
+    <!-- Github buttons -->
+    <script async defer src="../buttons.github.io/buttons.js"></script>
+    <!-- Control Center for Material Dashboard: parallax effects, scripts for the example pages etc -->
+    <script src="assets/js/material-dashboard.mine63c.js?v=3.1.0"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+      integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+      data-cf-beacon='{"rayId":"94d6d74c5e2595fb","version":"2025.5.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"1b7cbb72744b40c580f8633c6b62637e","b":1}'
+      crossorigin="anonymous"
+    ></script>
+  </body>
+
+  <!-- Mirrored from demos.creative-tim.com/material-dashboard-pro/pages/dashboards/sales.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 10 Jun 2025 07:32:13 GMT -->
+</html>
